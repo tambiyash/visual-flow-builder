@@ -1,73 +1,73 @@
-# React + TypeScript + Vite
+# Visual Flow Builder
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, interactive visual flow builder. This tool allows users to visually construct complex logic flows, define conditional transitions, and export/import the entire configuration as a structured JSON schema.
 
-Currently, two official plugins are available:
+## 🚀 Quick Start
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+This project is built with **React**, **TypeScript**, **Vite**, and **Bun**.
 
-## React Compiler
+### Prerequisites
+- [Bun](https://bun.sh/) installed on your machine.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Installation
+```bash
+# Clone the repository
+# cd visual-flow-app
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Install dependencies
+bun install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Running the App
+```bash
+# Start the development server
+bun run dev
 ```
+Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+### Building for Production
+```bash
+bun run build
+```
+
+---
+
+## 🎨 Design Choices & Architecture
+
+### Inspiration
+https://dribbble.com/shots/26809285-Nodica-API-Driven-Authorization-Engine-Visual-Flow-Builder
+
+### 1. Visual Engine: React Flow (@xyflow/react)
+We chose **React Flow** as the core engine for the canvas. It provides a highly performant, customizable, and accessible foundation for building node-based editors.
+- **Custom Nodes**: Tailored `FlowNode` components to match the modern "card" aesthetic seen in the design inspiration.
+- **Smooth Transitions**: Uses `smoothstep` edge types for clean, non-overlapping connection lines.
+
+### 2. State Management: TanStack Form + Zod
+To handle the complexity of nested flow data and real-time validation:
+- **TanStack Form**: Manages the state of the node and edge settings overlays. It ensures high performance by only re-rendering the specific fields being edited.
+- **Zod**: Provides a "source of truth" for the flow schema. It handles both the runtime validation (inline errors in the UI) and the static type safety across the application.
+
+### 3. User Experience (UX)
+- **Compact Overlays**: Instead of a heavy sidebar, we use a floating, context-aware overlay at the bottom of the canvas. This keeps the user's focus on the flow while providing powerful editing tools.
+- **Real-time Validation**:
+    - **Node Level**: Immediate feedback for duplicate IDs or missing descriptions directly in the settings panel.
+    - **Global Level**: The sidebar tracks high-level issues like disconnected nodes (unreachable from start) or global ID conflicts.
+- **JSON Portability**: Full support for copying, downloading, and uploading JSON files. The schema includes **X/Y coordinates**, ensuring that the layout is perfectly preserved during import/export.
+
+### 4. Modular Codebase
+The project is organized for scalability:
+- `src/components/`: Atomic UI components (Topbar, Sidebar, Overlays).
+- `src/schemas/`: Zod validation logic.
+- `src/types/`: Shared TypeScript interfaces.
+- `src/utils/`: Helper functions (e.g., Tailwind class merging).
+
+---
+
+## 🛠 Tech Stack
+- **Framework**: React 19
+- **Build Tool**: Vite
+- **Styling**: CSS Modules + Lucide Icons
+- **Validation**: Zod
+- **Forms**: TanStack Form
+- **Flow Engine**: React Flow
+- **Package Manager**: Bun
